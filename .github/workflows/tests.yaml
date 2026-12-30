@@ -63,7 +63,7 @@ jobs:
         run: python examples/scripts/validate_examples.py
       - name: Retain test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tests-ha-${{ matrix.homeassistant }}
           path: |
