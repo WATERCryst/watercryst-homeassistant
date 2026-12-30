@@ -1,0 +1,53 @@
+name: Bug report
+description: Report a reproducible integration problem without sharing secrets.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not include API keys, complete callback URLs, customer identifiers,
+        or unredacted authenticated request logs. Use private reporting for
+        suspected security vulnerabilities.
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: homeassistant_version
+    attributes:
+      label: Home Assistant version and installation type
+      placeholder: 2026.12.1, Home Assistant OS
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: BIOCAT model and firmware
+      description: Do not include the serial number or customer address.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and expected behavior
+      description: Include the actual result and whether the same operation works in myBIOCAT.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Relevant sanitized logs or diagnostics
+      description: Inspect attachments and remove credentials and personal information before sending.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked the documented firmware requirements and troubleshooting steps.
+        - label: I removed API keys, callback URLs, and personal information from this report.
+          required: true

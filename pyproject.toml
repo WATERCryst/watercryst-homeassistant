@@ -1,0 +1,31 @@
+[project]
+name = "watercryst-homeassistant"
+version = "1.0.0"
+description = "WATERCryst BIOCAT integration for the Home Assistant Marketplace"
+requires-python = ">=3.14.2"
+license = "Apache-2.0"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["custom_components.watercryst"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components.watercryst"]

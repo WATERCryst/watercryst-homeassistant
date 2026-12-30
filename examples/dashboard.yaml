@@ -1,0 +1,184 @@
+# Optional full dashboard configuration. Replace EVERY example entity ID with
+# the corresponding entity in your Home Assistant instance before importing.
+# No custom cards or HACS dashboard resources are required.
+# Note: since 1.0.0 the integration ships an official custom dashboard
+# strategy that builds this layout automatically (see docs/DASHBOARD.md).
+# This file only serves as a manual template.
+title: BIOCAT
+views:
+  - title: BIOCAT
+    path: biocat
+    icon: mdi:water
+    cards:
+      - type: markdown
+        content: >-
+          ## WATERCryst BIOCAT
+
+          Current cloud readings and explicit device controls. An unavailable
+          value is missing data, not a zero or an all-clear.
+      - type: glance
+        title: Device status
+        show_state: true
+        entities:
+          - entity: binary_sensor.biocat_connection
+            name: Online
+          - entity: binary_sensor.biocat_problem
+            name: Problem
+          - entity: binary_sensor.biocat_microleakage_detected
+            name: Microleakage
+          - entity: binary_sensor.biocat_leakage_protection_paused
+            name: Protection paused
+      - type: entities
+        title: Current state
+        show_header_toggle: false
+        entities:
+          - sensor.biocat_device_mode
+          - sensor.biocat_event_id
+          - sensor.biocat_event_category
+          - sensor.biocat_microleakage_measurement_state
+          - sensor.biocat_leakage_protection_paused_until
+      - type: entities
+        title: Water measurements
+        show_header_toggle: false
+        entities:
+          - sensor.biocat_water_temperature
+          - sensor.biocat_pressure
+          - sensor.biocat_volume_flow_rate
+          - sensor.biocat_last_water_tap_volume
+          - sensor.biocat_last_water_tap_duration
+      - type: entities
+        title: Consumption
+        show_header_toggle: false
+        entities:
+          - sensor.biocat_today_s_water_consumption
+          - sensor.biocat_total_water_consumption
+      - type: history-graph
+        title: Flow during the last six hours
+        hours_to_show: 6
+        entities:
+          - entity: sensor.biocat_volume_flow_rate
+            name: Flow
+      - type: statistics-graph
+        title: Daily water consumption recorded by Home Assistant
+        chart_type: bar
+        period: day
+        days_to_show: 14
+        stat_types:
+          - change
+        entities:
+          - entity: sensor.biocat_total_water_consumption
+            name: Water
+      - type: entities
+        title: Protection settings
+        show_header_toggle: false
+        entities:
+          - switch.biocat_absence_mode
+          - number.biocat_leakage_protection_pause_duration
+      - type: markdown
+        content: >-
+          ### Water supply
+
+          Opening the supply also acknowledges pending warnings and errors in
+          the WATERCryst API. Check the cause of an alarm before opening.
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: valve.biocat_water_supply
+            name: Close water supply
+            icon: mdi:water-off
+            show_state: true
+            tap_action:
+              action: perform-action
+              perform_action: valve.close_valve
+              target:
+                entity_id: valve.biocat_water_supply
+              confirmation:
+                text: Close the water supply now?
+            hold_action:
+              action: none
+          - type: button
+            entity: valve.biocat_water_supply
+            name: Open water supply
+            icon: mdi:water-check
+            show_state: true
+            tap_action:
+              action: perform-action
+              perform_action: valve.open_valve
+              target:
+                entity_id: valve.biocat_water_supply
+              confirmation:
+                text: >-
+                  Open the water supply and acknowledge pending warnings/errors?
+                  Confirm only after checking the cause of any alarm.
+            hold_action:
+              action: none
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: button.biocat_pause_leakage_protection
+            name: Pause protection
+            icon: mdi:water-pause
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.biocat_pause_leakage_protection
+              confirmation:
+                text: Pause leakage protection for the selected duration?
+            hold_action:
+              action: none
+          - type: button
+            entity: button.biocat_resume_leakage_protection
+            name: Resume protection
+            icon: mdi:shield-check
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.biocat_resume_leakage_protection
+            hold_action:
+              action: none
+      - type: grid
+        title: Maintenance
+        columns: 3
+        square: false
+        cards:
+          - type: button
+            entity: button.biocat_acknowledge_event
+            name: Acknowledge event
+            icon: mdi:check-circle-outline
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.biocat_acknowledge_event
+              confirmation:
+                text: Acknowledge the current device warning or error?
+            hold_action:
+              action: none
+          - type: button
+            entity: button.biocat_start_self_test
+            name: Self-test
+            icon: mdi:test-tube
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.biocat_start_self_test
+              confirmation:
+                text: Start the device self-test and flushing routine now?
+            hold_action:
+              action: none
+          - type: button
+            entity: button.biocat_start_microleakage_measurement
+            name: Microleakage test
+            icon: mdi:water-alert
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.biocat_start_microleakage_measurement
+              confirmation:
+                text: Start a microleakage test? Water supply is briefly shut off.
+            hold_action:
+              action: none

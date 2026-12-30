@@ -1,0 +1,13 @@
+WATERCryst BIOCAT integration for Home Assistant
+
+This project includes work adapted from the WATERCryst integration on the
+watercryst/sensors branch of https://github.com/WATERCryst/homeassistant-core.
+That work was developed for the Apache-2.0-licensed Home Assistant project.
+
+The myBIOCAT OpenAPI specification supplied with this project declares the
+Apache License, Version 2.0.
+
+WATERCryst and BIOCAT are names of their respective owner. Home Assistant is
+a project of the Open Home Foundation. Use of these names identifies the
+products this integration interoperates with and does not imply Marketplace
+acceptance or Works with Home Assistant certification.

@@ -1,0 +1,50 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "leakage_protection_paused": {
+        "default": "mdi:shield-off-outline"
+      }
+    },
+    "button": {
+      "acknowledge_event": {
+        "default": "mdi:check-circle-outline"
+      },
+      "pause_leakage_protection": {
+        "default": "mdi:shield-off-outline"
+      },
+      "resume_leakage_protection": {
+        "default": "mdi:shield-check"
+      },
+      "self_test": {
+        "default": "mdi:test-tube"
+      },
+      "start_microleakage_measurement": {
+        "default": "mdi:water-alert"
+      }
+    },
+    "event": {
+      "device_event": {
+        "default": "mdi:bell-outline"
+      }
+    },
+    "sensor": {
+      "event_category": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "event_id": {
+        "default": "mdi:identifier"
+      },
+      "ml_state": {
+        "default": "mdi:water-search"
+      },
+      "mode_id": {
+        "default": "mdi:cog-outline"
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "default": "mdi:home-export-outline"
+      }
+    }
+  }
+}

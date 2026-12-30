@@ -1,0 +1,264 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BIOCAT verbinden",
+        "description": "Der Schlüssel wird nur zur Kommunikation mit WATERCryst verwendet. Ein derzeit offline gemeldetes Gerät kann eingerichtet werden.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Gerätebezogener Endpunkt-Schlüssel aus den Smart-Home-API-Einstellungen unter {app_url}. Jeder BIOCAT wird separat eingerichtet."
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Schlüssel erneuern",
+        "description": "Gib einen neuen Schlüssel für dasselbe BIOCAT-Gerät ein. Geräte- und Sensor-IDs bleiben erhalten.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Gerätebezogener Endpunkt-Schlüssel aus den Smart-Home-API-Einstellungen unter {app_url}. Jeder BIOCAT wird separat eingerichtet."
+        }
+      },
+      "reconfigure": {
+        "title": "API-Schlüssel ändern",
+        "description": "Der neue Schlüssel muss zum bereits eingerichteten BIOCAT-Gerät gehören.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Gerätebezogener Endpunkt-Schlüssel aus den Smart-Home-API-Einstellungen unter {app_url}. Jeder BIOCAT wird separat eingerichtet."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der API-Schlüssel ist ungültig. Kopiere den Endpunkt-Schlüssel des Geräts aus myBIOCAT und versuche es erneut.",
+      "api_disabled": "Die API oder der Endpunkt ist deaktiviert. Aktiviere sie in den Smart-Home-API-Einstellungen des Geräts in myBIOCAT.",
+      "cannot_connect": "Es konnten keine gültigen Daten von WATERCryst abgerufen werden. Prüfe die Verbindung und versuche es erneut.",
+      "rate_limited": "Das API-Abfragelimit wurde erreicht. Warte vor dem nächsten Versuch.",
+      "unsupported_firmware": "Aktualisiere die BIOCAT-Firmware. KLS-C / KS-C benötigen mindestens 01.03.01; LS-C mindestens 01.00.08. Legacy-Abfragen werden nicht unterstützt."
+    },
+    "abort": {
+      "already_configured": "Dieses BIOCAT-Gerät ist bereits eingerichtet.",
+      "wrong_device": "Der API-Schlüssel gehört zu einem anderen Gerät."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BIOCAT-Optionen",
+        "description": "Die Standardintervalle benötigen etwa 51 Abfragen je 15 Minuten. Messwert- und Verbrauchsintervalle sind Mindestabstände; der Abruf erfolgt beim nächsten Statuszyklus.",
+        "data": {
+          "state_interval": "Statusintervall",
+          "measurement_interval": "Messwertintervall",
+          "consumption_interval": "Verbrauchsintervall"
+        }
+      }
+    },
+    "error": {
+      "invalid_interval": "Wähle ganze Sekunden innerhalb der angegebenen Grenzen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mode_id": {
+        "name": "Betriebsmodus",
+        "state": {
+          "start_up": "Startvorgang",
+          "rinse": "Rückspülung",
+          "self_test": "Selbsttest",
+          "update": "Firmware-Update",
+          "fail_safe": "Sicherheitsmodus",
+          "error_mode": "Fehler",
+          "water_off": "Wasserzufuhr geschlossen",
+          "water_treatment": "Wasserbehandlung",
+          "thermal_disinfection": "Thermische Desinfektion",
+          "manual_control": "Manuelle Steuerung",
+          "leakage_protection": "Leckageschutz",
+          "unknown": "Unbekannter Modus"
+        }
+      },
+      "event_id": {
+        "name": "Ereignis-ID"
+      },
+      "event_category": {
+        "name": "Ereigniskategorie",
+        "state": {
+          "error": "Fehler",
+          "warning": "Warnung",
+          "info": "Information",
+          "unknown": "Unbekannt"
+        }
+      },
+      "pause_leakage_protection_until": {
+        "name": "Leckageschutz pausiert bis"
+      },
+      "ml_state": {
+        "name": "Mikroleckagemessung",
+        "state": {
+          "idle": "Bereit",
+          "running": "Messung läuft",
+          "success": "Keine Leckage erkannt",
+          "leakage": "Leckage erkannt",
+          "cancelled": "Abgebrochen",
+          "failure_pressure_drop": "Druckabfall während der Messung",
+          "failure_water_tap": "Wasserentnahme während der Messung",
+          "failure_start_pressure": "Anfangsdruck zu gering",
+          "failure_unknown": "Messung fehlgeschlagen",
+          "unknown": "Unbekannter Zustand"
+        }
+      },
+      "water_temp": {
+        "name": "Wassertemperatur"
+      },
+      "todays_consumption": {
+        "name": "Wasserverbrauch heute"
+      },
+      "total_consumption": {
+        "name": "Wasserverbrauch gesamt"
+      },
+      "last_water_tap_volume": {
+        "name": "Letzte Wasserentnahme Menge"
+      },
+      "last_water_tap_duration": {
+        "name": "Letzte Wasserentnahme Dauer"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Verbindung",
+        "state": {
+          "on": "Verbunden",
+          "off": "Getrennt"
+        }
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "microleakage_detected": {
+        "name": "Mikroleckage",
+        "state": {
+          "on": "Leckage erkannt",
+          "off": "Keine Leckage"
+        }
+      },
+      "leakage_protection_paused": {
+        "name": "Leckageschutz",
+        "state": {
+          "on": "Pausiert",
+          "off": "Aktiv"
+        }
+      }
+    },
+    "button": {
+      "acknowledge_event": {
+        "name": "Ereignis quittieren"
+      },
+      "self_test": {
+        "name": "Selbsttest starten"
+      },
+      "start_microleakage_measurement": {
+        "name": "Mikroleckagemessung starten"
+      },
+      "resume_leakage_protection": {
+        "name": "Leckageschutz fortsetzen"
+      },
+      "pause_leakage_protection": {
+        "name": "Leckageschutz pausieren"
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Abwesenheitsmodus"
+      }
+    },
+    "valve": {
+      "water_supply": {
+        "name": "Wasserzufuhr"
+      }
+    },
+    "number": {
+      "leakage_pause_duration": {
+        "name": "Dauer der Leckageschutzpause"
+      }
+    },
+    "event": {
+      "device_event": {
+        "name": "Geräteereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "error": "Fehler",
+              "warning": "Warnung",
+              "info": "Information",
+              "unknown": "Unbekannt"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "pause_leakage_protection": {
+      "name": "Leckageschutz pausieren",
+      "description": "Pausiert die Leckageerkennung für 1 bis 4320 Minuten. Prüfe vorab, ob die Pause für die Anlage sinnvoll ist.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Gerät"
+        },
+        "minutes": {
+          "name": "Minuten",
+          "description": "Die Schutzfunktion wird nach Ablauf automatisch wieder aktiv."
+        }
+      }
+    },
+    "get_daily_statistics": {
+      "name": "Tagesstatistik abrufen",
+      "description": "Gibt die verfügbaren Tagesverbräuche in Litern zurück. Antworten werden 15 Minuten zwischengespeichert.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Gerät"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Der API-Schlüssel ist ungültig. Kopiere den Endpunkt-Schlüssel des Geräts aus myBIOCAT und versuche es erneut."
+    },
+    "api_disabled": {
+      "message": "Die API oder der Endpunkt ist deaktiviert. Aktiviere sie in den Smart-Home-API-Einstellungen des Geräts in myBIOCAT."
+    },
+    "cannot_connect": {
+      "message": "Es konnten keine gültigen Daten von WATERCryst abgerufen werden. Prüfe die Verbindung und versuche es erneut."
+    },
+    "rate_limited": {
+      "message": "Das API-Abfragelimit wurde erreicht. Warte vor dem nächsten Versuch."
+    },
+    "unsupported_firmware": {
+      "message": "Aktualisiere die BIOCAT-Firmware. KLS-C / KS-C benötigen mindestens 01.03.01; LS-C mindestens 01.00.08. Legacy-Abfragen werden nicht unterstützt."
+    },
+    "device_offline": {
+      "message": "Das Gerät oder die Cloud-Verbindung ist offline. Der Befehl wurde nicht gesendet."
+    },
+    "not_supported": {
+      "message": "Dieses Gerät unterstützt diese Funktion nicht."
+    },
+    "command_uncertain": {
+      "message": "Der Befehl konnte nicht bestätigt werden. Er kann das Gerät bereits erreicht haben. Prüfe den Gerätestatus, bevor du ihn erneut sendest."
+    },
+    "wrong_device": {
+      "message": "Der API-Schlüssel gehört zu einem anderen Gerät."
+    },
+    "entry_unavailable": {
+      "message": "Das ausgewählte WATERCryst-Gerät ist nicht eingerichtet oder nicht geladen."
+    },
+    "history_unavailable": {
+      "message": "Die Tagesstatistik konnte nicht abgerufen werden."
+    },
+    "invalid_pause_duration": {
+      "message": "Die Pausendauer muss zwischen 1 und 4320 ganzen Minuten liegen."
+    }
+  }
+}

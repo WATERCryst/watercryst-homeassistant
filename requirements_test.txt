@@ -1,0 +1,4 @@
+pytest-homeassistant[bluetooth]==2026.12.3
+pytest-cov==7.1.0
+pyocat==1.10.0
+ruff==0.17.6

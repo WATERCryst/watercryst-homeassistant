@@ -1,0 +1,42 @@
+# Optional Home Assistant package. Replace sensor.biocat_total_water_consumption
+# and valve.biocat_water_supply with YOUR actual entity IDs.
+# Enable packages as described in examples/README.md; this is not integration
+# configuration and does not contain an API key.
+
+template:
+  - sensor:
+      - name: BIOCAT total water m3
+        unique_id: biocat_example_total_water_m3
+        device_class: water
+        state_class: total_increasing
+        unit_of_measurement: "m³"
+        availability: >-
+          {{ is_number(states('sensor.biocat_total_water_consumption'))
+             and states('sensor.biocat_total_water_consumption') | float(0) >= 0 }}
+        state: >-
+          {{ (states('sensor.biocat_total_water_consumption') | float(0) / 1000)
+             | round(6) }}
+    binary_sensor:
+      - name: BIOCAT water supply reported open
+        unique_id: biocat_example_water_supply_reported_open
+        icon: mdi:water
+        availability: >-
+          {{ states('valve.biocat_water_supply') in ['open', 'closed'] }}
+        state: "{{ is_state('valve.biocat_water_supply', 'open') }}"
+
+# These local meters count changes after creation. They do not import historical
+# API data. Their first day/month is incomplete. Unknown source readings remain
+# unavailable; always_available must stay false for this example.
+utility_meter:
+  biocat_local_daily_water:
+    name: BIOCAT local daily water
+    source: sensor.biocat_total_water_consumption
+    cycle: daily
+    periodically_resetting: true
+    always_available: false
+  biocat_local_monthly_water:
+    name: BIOCAT local monthly water
+    source: sensor.biocat_total_water_consumption
+    cycle: monthly
+    periodically_resetting: true
+    always_available: false

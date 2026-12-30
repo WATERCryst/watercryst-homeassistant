@@ -1,0 +1,99 @@
+blueprint:
+  name: WATERCryst — notify about a problem or offline device
+  description: >-
+    Sends a notification when a WATERCryst problem persists, the device is
+    offline, or its cloud status is unavailable. It never operates the water
+    valve, acknowledges an event, or pauses leakage protection. Select the
+    problem and online binary sensors belonging to the same BIOCAT device.
+    The action can use the variables alert_title and alert_message. Timers using
+    "for" restart after Home Assistant restarts or automations are reloaded.
+  domain: automation
+  author: WATERCryst
+  homeassistant:
+    min_version: "2026.12.0"
+  input:
+    device_name:
+      name: Device label
+      default: BIOCAT
+      selector:
+        text:
+    problem_sensor:
+      name: Problem sensor
+      selector:
+        entity:
+          filter:
+            - integration: watercryst
+              domain: binary_sensor
+              device_class: problem
+    online_sensor:
+      name: Online sensor
+      selector:
+        entity:
+          filter:
+            - integration: watercryst
+              domain: binary_sensor
+              device_class: connectivity
+    problem_delay:
+      name: Problem must persist for
+      default:
+        seconds: 30
+      selector:
+        duration:
+    offline_delay:
+      name: Offline/unavailable must persist for
+      default:
+        minutes: 5
+      selector:
+        duration:
+    notification_action:
+      name: Notification action
+      description: >-
+        The default creates a persistent notification. For mobile notifications,
+        choose your notify action and use {{ alert_title }} and
+        {{ alert_message }} in its data. Select notification actions only.
+      default:
+        - action: persistent_notification.create
+          data:
+            title: "{{ alert_title }}"
+            message: "{{ alert_message }}"
+            notification_id: "watercryst_{{ trigger.entity_id | replace('.', '_') }}"
+      selector:
+        action:
+
+triggers:
+  - trigger: state
+    entity_id: !input problem_sensor
+    to: "on"
+    for: !input problem_delay
+    id: problem
+  - trigger: state
+    entity_id: !input online_sensor
+    to: "off"
+    for: !input offline_delay
+    id: offline
+  - trigger: state
+    entity_id: !input online_sensor
+    to: "unavailable"
+    for: !input offline_delay
+    id: unavailable
+
+variables:
+  device_label: !input device_name
+  alert_title: "{{ device_label }}: WATERCryst notification"
+  alert_message: >-
+    {% if trigger.id == 'problem' %}
+      {{ device_label }} reports a device problem. Check the current event in
+      Home Assistant or myBIOCAT and inspect the device before acknowledging it.
+    {% elif trigger.id == 'offline' %}
+      {{ device_label }} is reported offline by the WATERCryst cloud. Check
+      the device's network connection and myBIOCAT.
+    {% else %}
+      The current cloud status for {{ device_label }} is unavailable in
+      Home Assistant. Check connectivity, API access, and request allowance.
+      This does not establish that the water supply is safe or that the device
+      itself is offline.
+    {% endif %}
+
+actions: !input notification_action
+mode: queued
+max: 5

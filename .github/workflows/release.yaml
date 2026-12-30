@@ -1,0 +1,74 @@
+name: Build release artifacts
+
+# A person publishes a release or explicitly starts this build. This workflow
+# does not create releases, publish catalog PRs, or write repository content.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Verify release tag and build package
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tomllib
+          import zipfile
+
+          root = Path("custom_components/watercryst")
+          manifest = json.loads((root / "manifest.json").read_text())
+          version = manifest["version"]
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          if project["version"] != version:
+              raise SystemExit("Project and manifest versions differ")
+          if not (root / "strategy.js").is_file():
+              raise SystemExit("Missing BIOCAT dashboard strategy")
+          if f'?v={version}"' not in (root / "dashboard.py").read_text():
+              raise SystemExit("Dashboard module and manifest versions differ")
+          requirements = Path("requirements_test.txt").read_text().splitlines()
+          if not set(manifest["requirements"]).issubset(requirements):
+              raise SystemExit("Runtime and test requirements differ")
+          tag = os.environ.get("RELEASE_TAG", "")
+          if tag and tag.removeprefix("v") != version:
+              raise SystemExit(f"Release tag {tag!r} does not match manifest {version!r}")
+          hacs = json.loads(Path("hacs.json").read_text())
+          if not hacs.get("name") or not hacs.get("homeassistant"):
+              raise SystemExit("hacs.json needs name and minimum Home Assistant version")
+          if hacs.get("zip_release"):
+              raise SystemExit("This repository installs from the source layout")
+          out = Path("dist")
+          out.mkdir(exist_ok=True)
+          package = out / f"watercryst-{version}.zip"
+          with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED) as archive:
+              for file in sorted(root.rglob("*")):
+                  if not file.is_file() or file.is_symlink():
+                      continue
+                  if "__pycache__" in file.parts or file.suffix in {".pyc", ".pyo"}:
+                      continue
+                  archive.write(file, file.relative_to(root))
+          digest = hashlib.sha256(package.read_bytes()).hexdigest()
+          (out / "SHA256SUMS").write_text(f"{digest}  {package.name}\n")
+          print(f"Built {package.name} from integration version {version}")
+          PY
+      - name: Upload downloadable artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: watercryst-release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90

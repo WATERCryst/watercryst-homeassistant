@@ -1,0 +1,264 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your BIOCAT",
+        "description": "The key is only used to communicate with WATERCryst. You can set up a device that is currently offline.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Device endpoint key from Smart Home API settings at {app_url}. Add each BIOCAT separately."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew your API key",
+        "description": "Enter a new key for the same BIOCAT device. Device and sensor identifiers are preserved.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Device endpoint key from Smart Home API settings at {app_url}. Add each BIOCAT separately."
+        }
+      },
+      "reconfigure": {
+        "title": "Change your API key",
+        "description": "The new key must belong to the BIOCAT device already configured.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Device endpoint key from Smart Home API settings at {app_url}. Add each BIOCAT separately."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key is invalid. Copy the device endpoint key from myBIOCAT and try again.",
+      "api_disabled": "The API or endpoint is disabled. Enable it in the device Smart Home API settings in myBIOCAT.",
+      "cannot_connect": "Unable to retrieve valid data from WATERCryst. Check the connection and try again.",
+      "rate_limited": "The API request limit was reached. Wait before trying again.",
+      "unsupported_firmware": "Update the BIOCAT firmware. KLS-C / KS-C require 01.03.01 or newer; LS-C requires 01.00.08 or newer. Legacy requests are not supported."
+    },
+    "abort": {
+      "already_configured": "This BIOCAT device is already configured.",
+      "wrong_device": "The API key belongs to a different device."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BIOCAT options",
+        "description": "Default intervals use approximately 51 requests per 15 minutes. Measurement and consumption intervals are minimum gaps; reads run on the next status polling cycle.",
+        "data": {
+          "state_interval": "Status interval",
+          "measurement_interval": "Measurement interval",
+          "consumption_interval": "Consumption interval"
+        }
+      }
+    },
+    "error": {
+      "invalid_interval": "Choose whole seconds within the displayed bounds."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mode_id": {
+        "name": "Device mode",
+        "state": {
+          "start_up": "Starting up",
+          "rinse": "Rinsing",
+          "self_test": "Self-test",
+          "update": "Firmware update",
+          "fail_safe": "Fail-safe",
+          "error_mode": "Error",
+          "water_off": "Water supply closed",
+          "water_treatment": "Water treatment",
+          "thermal_disinfection": "Thermal disinfection",
+          "manual_control": "Manual control",
+          "leakage_protection": "Leakage protection",
+          "unknown": "Unknown mode"
+        }
+      },
+      "event_id": {
+        "name": "Event ID"
+      },
+      "event_category": {
+        "name": "Event category",
+        "state": {
+          "error": "Error",
+          "warning": "Warning",
+          "info": "Information",
+          "unknown": "Unknown"
+        }
+      },
+      "pause_leakage_protection_until": {
+        "name": "Leakage protection paused until"
+      },
+      "ml_state": {
+        "name": "Microleakage measurement state",
+        "state": {
+          "idle": "Idle",
+          "running": "Running",
+          "success": "No leakage detected",
+          "leakage": "Leakage detected",
+          "cancelled": "Cancelled",
+          "failure_pressure_drop": "Pressure drop during measurement",
+          "failure_water_tap": "Water drawn during measurement",
+          "failure_start_pressure": "Starting pressure too low",
+          "failure_unknown": "Measurement failed",
+          "unknown": "Unknown state"
+        }
+      },
+      "water_temp": {
+        "name": "Water temperature"
+      },
+      "todays_consumption": {
+        "name": "Today's water consumption"
+      },
+      "total_consumption": {
+        "name": "Total water consumption"
+      },
+      "last_water_tap_volume": {
+        "name": "Last water tap volume"
+      },
+      "last_water_tap_duration": {
+        "name": "Last water tap duration"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Connection",
+        "state": {
+          "on": "Connected",
+          "off": "Disconnected"
+        }
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "microleakage_detected": {
+        "name": "Microleakage",
+        "state": {
+          "on": "Leakage detected",
+          "off": "No leakage"
+        }
+      },
+      "leakage_protection_paused": {
+        "name": "Leakage protection",
+        "state": {
+          "on": "Paused",
+          "off": "Active"
+        }
+      }
+    },
+    "button": {
+      "acknowledge_event": {
+        "name": "Acknowledge event"
+      },
+      "self_test": {
+        "name": "Start self-test"
+      },
+      "start_microleakage_measurement": {
+        "name": "Start microleakage measurement"
+      },
+      "resume_leakage_protection": {
+        "name": "Resume leakage protection"
+      },
+      "pause_leakage_protection": {
+        "name": "Pause leakage protection"
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Absence mode"
+      }
+    },
+    "valve": {
+      "water_supply": {
+        "name": "Water supply"
+      }
+    },
+    "number": {
+      "leakage_pause_duration": {
+        "name": "Leakage protection pause duration"
+      }
+    },
+    "event": {
+      "device_event": {
+        "name": "Device event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "error": "Error",
+              "warning": "Warning",
+              "info": "Information",
+              "unknown": "Unknown"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "pause_leakage_protection": {
+      "name": "Pause leakage protection",
+      "description": "Pause leakage detection for 1 to 4320 minutes. Check that pausing protection is appropriate for the installation.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Device"
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "Protection resumes automatically when the duration expires."
+        }
+      }
+    },
+    "get_daily_statistics": {
+      "name": "Get daily statistics",
+      "description": "Return available daily water consumption in liters. Responses are cached for 15 minutes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Device"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The API key is invalid. Copy the device endpoint key from myBIOCAT and try again."
+    },
+    "api_disabled": {
+      "message": "The API or endpoint is disabled. Enable it in the device Smart Home API settings in myBIOCAT."
+    },
+    "cannot_connect": {
+      "message": "Unable to retrieve valid data from WATERCryst. Check the connection and try again."
+    },
+    "rate_limited": {
+      "message": "The API request limit was reached. Wait before trying again."
+    },
+    "unsupported_firmware": {
+      "message": "Update the BIOCAT firmware. KLS-C / KS-C require 01.03.01 or newer; LS-C requires 01.00.08 or newer. Legacy requests are not supported."
+    },
+    "device_offline": {
+      "message": "The device or cloud connection is offline. The command was not sent."
+    },
+    "not_supported": {
+      "message": "This device does not support this function."
+    },
+    "command_uncertain": {
+      "message": "The command could not be confirmed and may already have reached the device. Check device state before sending it again."
+    },
+    "wrong_device": {
+      "message": "The API key belongs to a different device."
+    },
+    "entry_unavailable": {
+      "message": "The selected WATERCryst device is not configured or not loaded."
+    },
+    "history_unavailable": {
+      "message": "Unable to retrieve daily statistics."
+    },
+    "invalid_pause_duration": {
+      "message": "Pause duration must be between 1 and 4320 whole minutes."
+    }
+  }
+}

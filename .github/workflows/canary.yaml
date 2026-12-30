@@ -1,0 +1,41 @@
+name: Home Assistant pre-release canary
+
+# This independent scheduled check is deliberately not a pull-request gate.
+on:
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prerelease:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install latest test runtime, allowing beta releases
+        run: >-
+          python -m pip install --pre --upgrade
+          pytest-homeassistant[bluetooth] pytest-cov==7.1.0 pyocat==1.10.0
+      - name: Record actual runtime
+        run: python -m pip show homeassistant pytest-homeassistant
+      - name: Exercise compatibility
+        run: >-
+          python -m pytest
+          --cov=custom_components.watercryst
+          --cov-report=term-missing
+          --junitxml=test-results/canary.xml
+      - name: Check examples against the new runtime
+        run: python examples/scripts/validate_examples.py
+      - name: Retain canary results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homeassistant-canary
+          path: test-results/canary.xml
+          if-no-files-found: warn
+          retention-days: 30
